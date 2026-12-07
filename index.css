@@ -1,6 +1,5 @@
-
 /* ==========================================================================
-   SERBAMART HAFIZ - GREEN & WHITE POS DASHBOARD
+   SERBAMART HAFIZ - GREEN & WHITE POS DASHBOARD (RESPONSIVE DESKTOP & MOBILE)
    ========================================================================== */
 
 :root {
@@ -22,14 +21,21 @@
     --shadow: 0 4px 18px rgba(27, 70, 45, 0.055);
 }
 
-* {
+/* PERBAIKAN BUG: Menggunakan '*' agar box-sizing berlaku ke semua elemen */
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
     font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
+html,
 body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
     min-height: 100vh;
     background: var(--gray-bg);
     color: var(--text-main);
@@ -47,6 +53,7 @@ select {
 .app-shell {
     display: flex;
     min-height: 100vh;
+    width: 100%;
 }
 
 /* ==================== SIDEBAR ==================== */
@@ -199,6 +206,7 @@ select {
 .main-content {
     flex: 1;
     min-width: 0;
+    width: 100%;
     padding: 26px 30px 30px;
 }
 
@@ -271,7 +279,7 @@ select {
 .welcome-text h1 {
     margin: 0;
     color: #075b38;
-    font-size: clamp(27px, 3vw, 42px);
+    font-size: clamp(24px, 3vw, 42px);
     font-weight: 850;
     line-height: 1.25;
     letter-spacing: -0.8px;
@@ -384,6 +392,7 @@ select {
 /* ==================== CARDS ==================== */
 
 .card {
+    width: 100%;
     min-width: 0;
     margin-bottom: 20px;
     padding: 22px;
@@ -416,7 +425,7 @@ select {
 }
 
 .cart-table {
-    max-height: 240px;
+    max-height: 260px;
 }
 
 .empty-cart {
@@ -430,7 +439,10 @@ select {
 .table-responsive {
     width: 100%;
     max-height: 480px;
-    overflow: auto;
+    overflow-x: auto;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid #edf1ed;
     border-radius: 8px;
 }
 
@@ -455,7 +467,7 @@ th {
     z-index: 2;
     background: #16834a;
     color: #fff;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 800;
     letter-spacing: 0.25px;
     white-space: nowrap;
@@ -492,6 +504,7 @@ tbody tr:last-child td {
     text-align: center;
     cursor: pointer;
     transition: background 0.2s ease, transform 0.15s ease;
+    white-space: nowrap;
 }
 
 .btn:active {
@@ -556,6 +569,7 @@ td .btn {
     border-radius: 20px;
     font-size: 10px;
     font-weight: 750;
+    white-space: nowrap;
 }
 
 .badge-food {
@@ -597,16 +611,16 @@ td .btn {
 }
 
 .total-row input {
-    width: 130px;
-    max-width: 48%;
+    width: 140px;
+    max-width: 50%;
     min-width: 0;
-    padding: 10px 12px;
+    padding: 9px 12px;
     border: 1px solid #dce6de;
     border-radius: 8px;
     outline: none;
     background: #fff;
     color: var(--text-main);
-    font-size: 12px;
+    font-size: 13px;
 }
 
 .total-grand {
@@ -682,7 +696,7 @@ td .btn {
     outline: none;
     background: #fff;
     color: var(--text-main);
-    font-size: 12px;
+    font-size: 13px;
     transition: border 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -780,114 +794,127 @@ td .btn {
 
 /* ==================== RESPONSIVE / TABLET ==================== */
 
-@media (max-width: 1200px) {
+@media (max-width: 1100px) {
     .main-content {
-        padding-right: 22px;
-        padding-left: 22px;
+        padding-right: 20px;
+        padding-left: 20px;
     }
 
     .sidebar {
-        width: 235px;
-        min-width: 235px;
+        width: 225px;
+        min-width: 225px;
     }
 
-    .pos-layout {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
+    .pos-layout,
     .crud-layout {
         grid-template-columns: minmax(0, 1fr);
     }
 
     .welcome-banner {
-        gap: 20px;
+        gap: 18px;
+        padding: 18px 24px;
     }
 
     .welcome-icon {
-        width: 92px;
-        height: 92px;
+        width: 84px;
+        height: 84px;
     }
 
     .welcome-icon svg {
-        width: 46px;
-        height: 46px;
+        width: 42px;
+        height: 42px;
     }
 }
 
 /* ==================== RESPONSIVE / MOBILE ==================== */
 
-@media (max-width: 760px) {
+@media (max-width: 768px) {
     .app-shell {
         flex-direction: column;
     }
 
     .sidebar {
-        position: relative;
-        top: auto;
+        position: sticky;
+        top: 0;
         width: 100%;
         min-width: 0;
         height: auto;
         min-height: 0;
-        padding: 14px;
+        padding: 12px 14px;
         border-right: none;
         border-bottom: 1px solid var(--border-color);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
     }
 
     .sidebar-brand {
-        padding: 2px 4px 15px;
+        padding: 0 0 10px;
     }
 
     .brand-mark {
-        width: 40px;
-        height: 40px;
+        width: 38px;
+        height: 38px;
+        font-size: 15px;
     }
 
-    .sidebar-label {
-        margin: 4px 0 8px;
+    .sidebar .brand-title {
+        font-size: 15px;
     }
 
-    .sidebar-nav {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 6px;
-    }
-
-    .sidebar-nav button {
-        flex: 1 1 145px;
-        justify-content: flex-start;
-        padding: 10px;
-        font-size: 12px;
-    }
-
-    .sidebar-nav button.active {
-        box-shadow: inset 0 -3px 0 var(--primary);
-    }
-
+    .sidebar-label,
     .sidebar-footer {
         display: none;
     }
 
+    /* Menu navigasi 3 kolom sejajar di HP */
+    .sidebar-nav {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+    }
+
+    .sidebar-nav button {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        gap: 4px;
+        padding: 8px 4px;
+        font-size: 11px;
+        line-height: 1.25;
+        border-radius: 8px;
+        background: #f7faf8;
+    }
+
+    .sidebar-nav button.active {
+        background: var(--primary-light);
+        box-shadow: inset 0 -3px 0 var(--primary);
+    }
+
+    .nav-icon {
+        width: auto;
+        font-size: 17px;
+    }
+
     .main-content {
-        padding: 18px 14px 20px;
+        padding: 14px 12px 24px;
     }
 
     .welcome-banner {
-        min-height: 145px;
-        gap: 16px;
-        margin-bottom: 0;
-        padding: 24px 18px;
+        min-height: auto;
+        gap: 14px;
+        padding: 16px;
         border-radius: 14px;
     }
 
     .welcome-icon {
-        width: 70px;
-        height: 70px;
-        border-width: 5px;
+        width: 56px;
+        height: 56px;
+        border-width: 4px;
     }
 
     .welcome-icon svg {
-        width: 36px;
-        height: 36px;
+        width: 28px;
+        height: 28px;
     }
 
     .welcome-text p {
@@ -896,117 +923,99 @@ td .btn {
     }
 
     .welcome-text h1 {
-        font-size: clamp(21px, 5vw, 30px);
+        font-size: 20px;
     }
 
     .welcome-text span {
-        margin-top: 6px;
+        margin-top: 3px;
         font-size: 12px;
-        line-height: 1.5;
     }
 
-    .welcome-decoration {
-        width: 30%;
-    }
-
+    .welcome-decoration,
     .header-badge {
         display: none;
     }
 
     .container {
-        padding-top: 22px;
+        padding-top: 16px;
     }
 
-    .card {
-        padding: 15px;
-        border-radius: 12px;
+    .page-intro {
+        margin-bottom: 14px;
     }
 
     .page-intro h2 {
-        font-size: 19px;
+        font-size: 18px;
     }
 
-    .total-row {
-        flex-wrap: wrap;
+    .card {
+        padding: 14px;
+        margin-bottom: 14px;
+        border-radius: 12px;
     }
 
+    .card-title {
+        font-size: 15px;
+        margin-bottom: 12px;
+        padding-bottom: 10px;
+    }
+
+    /* Tabel di HP punya lebar minimum agar bisa di-scroll mulus ke samping */
+    table {
+        min-width: 480px;
+    }
+
+    th,
+    td {
+        padding: 10px 9px;
+    }
+
+    /* Input 16px mencegah browser HP melakukan auto-zoom saat mengetik */
+    .form-group input,
+    .form-group select,
     .total-row input {
-        max-width: 55%;
+        font-size: 16px !important;
+        min-height: 42px;
+    }
+
+    .total-voucher-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+
+    .total-voucher-row input {
+        width: 100%;
+        max-width: 100%;
     }
 
     .total-grand {
-        font-size: 14px;
+        font-size: 15px;
     }
 
     .checkout-actions,
     .form-actions {
-        flex-wrap: wrap;
+        flex-direction: column;
+        gap: 8px;
     }
 
     .checkout-actions .btn,
     .form-actions .btn {
-        min-height: 40px;
+        width: 100%;
+        min-height: 44px;
+        font-size: 13px;
     }
 
-    .crud-layout {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 12px;
+    .modal-content {
+        padding: 16px;
     }
 
-    .table-responsive {
-        border-radius: 6px;
-    }
-}
-
-@media (max-width: 420px) {
-    .main-content {
-        padding-right: 12px;
-        padding-left: 12px;
+    .modal-actions {
+        flex-direction: column;
     }
 
-    .welcome-banner {
-        gap: 12px;
-        padding: 20px 12px;
-    }
-
-    .welcome-icon {
-        width: 58px;
-        height: 58px;
-    }
-
-    .welcome-icon svg {
-        width: 30px;
-        height: 30px;
-    }
-
-    .welcome-text p {
-        font-size: 9px;
-        letter-spacing: 1px;
-    }
-
-    .welcome-text h1 {
-        font-size: 21px;
-    }
-
-    .welcome-text span {
-        font-size: 11px;
-    }
-
-    .sidebar-nav button {
-        flex-basis: 100%;
-    }
-
-    .pos-layout {
-        gap: 12px;
-    }
-
-    .card-title {
-        font-size: 14px;
-    }
-
-    .checkout-actions,
-    .form-actions {
-        gap: 8px;
+    .modal-actions .btn {
+        min-height: 42px;
     }
 }
 

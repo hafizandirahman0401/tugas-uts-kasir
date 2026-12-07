@@ -1,16 +1,15 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>KASIR TOKO SERBAMART HAFIZ - Point of Sales</title>
     <link rel="stylesheet" href="index.css">
 </head>
 <body>
     <div class="app-shell">
 
-        <!-- SIDEBAR KIRI -->
+        <!-- SIDEBAR KIRI / TOP NAV MOBILE -->
         <aside class="sidebar">
             <div class="sidebar-brand">
                 <div class="brand-mark">SM</div>
@@ -157,7 +156,7 @@
                                     <span id="pos-diskon">Rp 0</span>
                                 </div>
 
-                                <div class="total-row">
+                                <div class="total-row total-voucher-row">
                                     <label for="pos-voucher">
                                         Voucher Diskon Tambahan (Rp):
                                     </label>
@@ -166,6 +165,7 @@
                                         id="pos-voucher"
                                         value="0"
                                         min="0"
+                                        inputmode="numeric"
                                         oninput="hitungTotalPOS()">
                                 </div>
 
@@ -183,6 +183,7 @@
                                     <input
                                         type="number"
                                         id="pos-bayar"
+                                        inputmode="numeric"
                                         placeholder="Contoh: 100000"
                                         class="payment-input">
                                 </div>
@@ -274,6 +275,7 @@
                                 <div class="form-group">
                                     <label for="crud-harga">Harga Satuan (Rp):</label>
                                     <input type="number" id="crud-harga"
+                                        inputmode="numeric"
                                         required min="100"
                                         placeholder="Contoh: 15000">
                                 </div>
@@ -281,6 +283,7 @@
                                 <div class="form-group">
                                     <label for="crud-stok">Jumlah Stok Awal:</label>
                                     <input type="number" id="crud-stok"
+                                        inputmode="numeric"
                                         required min="0" value="10">
                                 </div>
 
