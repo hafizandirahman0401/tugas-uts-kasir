@@ -7,7 +7,6 @@ import com.kasir.util.FormatRupiah;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import javax.swing.border.TitledBorder;
-import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
@@ -665,59 +664,6 @@ public class KasirFrame extends JFrame {
         panelBawah.add(btnCetakUlang);
         panel.add(panelBawah, BorderLayout.SOUTH);
 
-        return panel;
-    }
-
-    // =========================================================================
-    // TAB 4: PENJELASAN KONSEP PBO
-    // =========================================================================
-
-    private JPanel buatTabOOP() {
-        JPanel panel = new JPanel(new BorderLayout(10, 10));
-        panel.setBorder(new EmptyBorder(15, 15, 15, 15));
-
-        JTextArea txt = new JTextArea();
-        txt.setFont(new Font("Consolas", Font.PLAIN, 13));
-        txt.setEditable(false);
-        txt.setText("""
-                ===============================================================================
-                             PEMETAAN KONSEP PEMROGRAMAN BERORIENTASI OBJEK (PBO)
-                ===============================================================================
-
-                1. ATRIBUT & ENKAPSULASI (Encapsulation):
-                   - Variabel data pada kelas Produk, Transaksi, dan ItemTransaksi dibuat 'private'.
-                   - Akses dan modifikasi hanya dapat melalui metode public Getter dan Setter.
-                   - Dilengkapi validasi internal (misal: harga > 0, stok tidak boleh negatif).
-
-                2. ABSTRAKSI (Abstraction):
-                   - Abstract Class: 'Produk'
-                     Menyediakan metode abstrak: hitungDiskon(int), getKategori(), getInfoKhusus().
-                   - Interface: 'Cetakable'
-                     Mendefinisikan kontrak method cetakStruk() yang diimplementasikan oleh Transaksi.
-                   - Interface: 'IKasirService'
-                     Memisahkan logika bisnis kasir dari kode antarmuka visual (Clean Architecture).
-
-                3. PEWARISAN (Inheritance):
-                   - Superclass: 'Produk'
-                   - Subclass 1 : 'ProdukMakanan extends Produk'
-                     Menambah atribut unik 'tanggalKadaluarsa'.
-                   - Subclass 2 : 'ProdukElektronik extends Produk'
-                     Menambah atribut unik 'masaGaransiBulan'.
-                   - Konstruktor subclass memanggil super(kode, nama, harga, stok).
-
-                4. POLIMORFISME (Polymorphism):
-                   a. Polimorfisme Dinamis (Method Overriding):
-                      - ProdukMakanan meng-override hitungDiskon(): Diskon 10% jika beli >= 5 item.
-                      - ProdukElektronik meng-override hitungDiskon(): Diskon 5% jika beli >= 2 unit.
-                      - List<Produk> menyimpan beragam objek subclass secara polimorfis.
-                   b. Polimorfisme Statis (Method Overloading):
-                      - Transaksi.prosesPembayaran(double nominal)
-                      - Transaksi.prosesPembayaran(double nominal, double diskonVoucher)
-                      - KasirService.tambahStok(String kode, int qty) vs tambahStok(Produk p, int qty)
-                ===============================================================================
-                """);
-        txt.setCaretPosition(0);
-        panel.add(new JScrollPane(txt), BorderLayout.CENTER);
         return panel;
     }
 
